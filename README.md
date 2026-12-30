@@ -1,6 +1,6 @@
 <a href="https://santhoshh.xyz/"><img src="./.github/assets/readme-aura-component-0-3c2e585e.svg" alt="Santhosh Reddy (@santjsx) — Frontend developer based in India. Open to work." width="100%" /></a>
 
-<img src="./.github/assets/readme-aura-component-1-e01dba80.svg" alt="I build web interfaces and experiment with motion and Android apps. Languages — TypeScript, JavaScript, HTML, CSS. Frameworks — React, Next.js, Astro. Tools — Vite, Git, GitHub, VS Code. GitHub activity — 40 public repositories, 9 primary languages, 529 public commits indexed by GitHub." width="100%" />
+<img src="./.github/assets/readme-aura-component-1-c2796e5c.svg" alt="I build web interfaces and experiment with motion and Android apps. Languages — TypeScript, JavaScript, HTML, CSS. Frameworks — React, Next.js, Astro. Tools — Vite, Git, GitHub, VS Code. GitHub activity — 40 public repositories, 9 primary languages, 530 public commits indexed by GitHub." width="100%" />
 
 <p align="center">
   <a href="https://santhoshh.xyz/"><img src="./.github/assets/readme-aura-component-2-ed392c4e.svg" alt="Portfolio" /></a>
