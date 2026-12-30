@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="480" height="572" viewBox="0 0 480 572" role="img" aria-labelledby="title description">
   <title id="title">Santhosh Reddy, frontend developer based in India.</title>
-  <desc id="description">Open to work. I build web interfaces and Android apps. My projects include VoidFrame, a scroll-driven web story, and Line, a custom Android dialer.</desc>
+  <desc id="description">Just a developer figuring things out by building them. Open to work. I build web interfaces and Android apps. My projects include VoidFrame, a scroll-driven web story, and Line, a custom Android dialer.</desc>
   <defs>
     <radialGradient id="wash">
       <stop stop-color="#bedca7"/>
@@ -23,9 +23,11 @@
   <ellipse class="light" cx="447" cy="507" rx="365" ry="344" fill="url(#wash)"/>
   <path d="M0 265H480M430 0V572" stroke="#242a20" stroke-opacity=".22"/>
   <use href="#mark" x="430" y="265" fill="#adb4a6"/>
-  <text class="headline" x="28" y="81">Santhosh Reddy,</text>
-  <text class="headline" x="28" y="125">frontend developer</text>
-  <text class="headline" x="28" y="169">based in India.</text>
+  <text class="note" x="31" y="39" font-weight="bold">Santhosh Reddy</text>
+  <text class="index" x="31" y="63">Frontend developer in India</text>
+  <text class="headline" x="28" y="122">Just a developer</text>
+  <text class="headline" x="28" y="171">figuring things out</text>
+  <text class="headline" x="28" y="220">by building them.</text>
   <text class="index" x="31" y="335">[ OPEN TO WORK ]</text>
   <text class="note" x="31" y="382">I build web interfaces and Android</text>
   <text class="note" x="31" y="410">apps. My projects include VoidFrame,</text>
