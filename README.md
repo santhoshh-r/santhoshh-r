@@ -1,12 +1,19 @@
-<a href="https://santhoshh.xyz/"><img src="./.github/assets/readme-aura-component-0-3c2e585e.svg" alt="Santhosh Reddy (@santjsx) — Frontend developer based in India. Open to work." width="100%" /></a>
+<a href="https://santhoshh.xyz/"><img src="./.github/studio/room.svg" width="100%" alt="Santhosh Reddy’s pixel studio. New Delhi weather and recent GitHub commits." /></a>
 
-<img src="./.github/assets/readme-aura-component-1-e5e6746f.svg" alt="I build web interfaces and experiment with motion and Android apps. Languages — TypeScript, JavaScript, HTML, CSS. Frameworks — React, Next.js, Astro. Tools — Vite, Git, GitHub, VS Code. GitHub activity — 38 public repositories, 9 primary languages, 476 public commits indexed by GitHub." width="100%" />
+<sub>The window shows New Delhi weather. The monitor scrolls my latest commits. Each book stands for a language I use.</sub>
 
-<p align="center">
-  <a href="https://santhoshh.xyz/"><img src="./.github/assets/readme-aura-component-2-ed392c4e.svg" alt="Portfolio" /></a>
-  <a href="mailto:heysanthoshreddy@gmail.com"><img src="./.github/assets/readme-aura-component-3-38c723ec.svg" alt="Email" /></a>
-  <a href="https://uiverse.io/profile/santhosh_2608"><img src="./.github/assets/readme-aura-component-4-7c5f0b6f.svg" alt="Uiverse" /></a>
-  <a href="https://x.com/Santhoshh_void"><img src="./.github/assets/readme-aura-component-5-58bfa797.svg" alt="X" /></a>
-  <a href="https://www.instagram.com/santhoshreddy.ig/"><img src="./.github/assets/readme-aura-component-6-bc8c8be0.svg" alt="Instagram" /></a>
-  <a href="https://www.last.fm/user/santhoshh25"><img src="./.github/assets/readme-aura-component-7-254c1702.svg" alt="Last.fm" /></a>
-</p>
+[GitHub](https://github.com/santjsx) · [Website](https://santhoshh.xyz/) · [X](https://x.com/Santhoshh_void)
+
+<img src="./.github/studio/about.svg" width="100%" alt="Santhosh Reddy (@santjsx) — Frontend Developer and Creative Builder based in India. I build web and mobile interfaces with code and AI-assisted workflows. Open to work." />
+
+<img src="./.github/studio/stats.svg" width="100%" alt="522 COMMITS · 0 PULL REQS · 0 STARS · 17D BEST STREAK" />
+
+<img src="./.github/studio/projects.svg" width="100%" alt="Projects" />
+
+<a href="https://github.com/santjsx/VoidFrame"><img src="./.github/studio/VoidFrame.svg" width="49%" alt="VoidFrame — Narrative scrollytelling web experience built with Next.js, GSAP ScrollTrigger, and Lenis. (TypeScript)" /></a> <a href="https://github.com/santjsx/Advocat"><img src="./.github/studio/Advocat.svg" width="49%" alt="Advocat — Offline-first mobile legal practice workspace for case files, deadlines, and Indian legal codes. (TypeScript)" /></a>
+
+<a href="https://github.com/santjsx/Line"><img src="./.github/studio/Line.svg" width="49%" alt="Line — A native Android dialer with custom contact posters and a distinctive live call experience. (Kotlin)" /></a> <a href="https://github.com/santjsx/easyConnect"><img src="./.github/studio/easyConnect.svg" width="49%" alt="easyConnect — Accessibility-first Android communication app with photos, facial cues and voice support. (Dart)" /></a>
+
+<a href="https://github.com/santjsx?tab=overview"><img src="./.github/studio/activity.svg" width="100%" alt="Last 26 weeks of activity. CURRENT STREAK 6 days · BEST STREAK 17 days · THIS YEAR 3,664" /></a>
+
+<sub>Pixel Studio · [Email](mailto:heysanthoshreddy@gmail.com) · [Uiverse](https://uiverse.io/profile/santhosh_2608) · [Instagram](https://www.instagram.com/santhoshreddy.ig/) · [Last.fm](https://www.last.fm/user/santhoshh25)</sub>
