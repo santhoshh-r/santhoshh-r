@@ -90,7 +90,7 @@ function pixels(x,y,str,k=1,color=green){
   return `<path fill="${color}" d="${path}"/>`
 }
 
-// The shelf clock shows the model timestamp, never elapsed animation time.
+// Keep weather time separate from the device clock in the interactive view.
 const {weather_code:code,temperature_2m:temp,is_day:day,cloud_cover:cover,wind_speed_10m:wind,time}=weather.current
 if(![code,temp,day,cover,wind].every(Number.isFinite) || ![0,1].includes(day)
   || weather.utc_offset_seconds!==19800 || !/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(time)
@@ -164,10 +164,11 @@ const books=languages.map((lang,i)=>{
   return `<g><title>${esc(lang)}</title>${rect(x,72-h,w-.4,h,['#966dcc','#4e87bc','#26978e','#d46742','#efb757'][i%5],.6)+rect(x,75-h,w-.4,1,'#192337')+rect(x+1,73-h,.55,h-2,'#ffffff44')}</g>`
 }).join('')
 const digital=rect(365,43,58,29,'url(#frame)',3)+rect(367,45,54,25,'#09141b',2)
-  +mono(370,51,'WEATHER · IST',5,'#8db7bf')
-  +pixels(372,54,clock.slice(0,2),1.55,'#84ffe2')+pixels(397,54,clock.slice(3),1.55,'#84ffe2')
-  +`<g class="pulse">${rect(392,56,2,2,'#84ffe2')+rect(392,61,2,2,'#84ffe2')}</g>`
-  +mono(376,69,date,4.5,'#a3cfd4')
+  +`<g id="shelf-clock" text-anchor="middle" font-family="monospace">
+    <text id="clock-label" x="394" y="51" font-size="5" fill="#8db7bf">OPEN LIVE IST</text>
+    <text id="clock-value" x="394" y="62" font-size="9.6" font-weight="bold" fill="#84ffe2">CLOCK ↗</text>
+    <text id="clock-date" x="394" y="68" font-size="4.8" fill="#a3cfd4">HYDERABAD</text>
+  </g>`
 
 const fur='#dc944f', cream='#ffe0ae', brown='#89492d', ink='#281e24'
 const head=rect(371,152,14,16,fur)+rect(374,150,9,2,fur)
@@ -300,7 +301,7 @@ function section(name,x,y,url){
     </g></a></g>`
 }
 const github='https://github.com/'+user
-files.interactive=`<svg xmlns="http://www.w3.org/2000/svg" width="936" height="1640" viewBox="0 0 468 820">
+files.interactive=`<svg xmlns="http://www.w3.org/2000/svg" data-weather="${date} ${clock}" width="936" height="1640" viewBox="0 0 468 820">
 <title>Santhosh Reddy · Interactive Pixel Studio</title>
 ${motion}
 <style>
@@ -313,7 +314,7 @@ a:hover .wag{animation-duration:.32s}
 }
 </style>
 ${rect(0,0,468,820,'#0d1117')}
-${section('room',16,16,'https://santhoshh.xyz/')}
+${section('room',16,16,'https://santjsx.github.io/santjsx/')}
 ${mono(16,255,'Hover to pause the laptop feed · Select a project to open it',6)}
 ${section('about',16,268,github)}
 ${section('stats',16,394,github+'?tab=overview')}

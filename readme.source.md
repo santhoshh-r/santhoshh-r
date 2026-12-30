@@ -1,8 +1,8 @@
-<a href="https://santhoshh.xyz/"><img src="./.github/studio/room.svg" width="100%" alt="Santhosh Reddy’s pixel studio. Hyderabad weather and recent GitHub commits." /></a>
+<a href="https://santjsx.github.io/santjsx/"><img src="./.github/studio/room.svg" width="100%" alt="Open Santhosh Reddy’s studio with live IST clock, Hyderabad weather and recent GitHub commits." /></a>
 
 <sub>{{weather}} · [Open-Meteo](https://open-meteo.com/) · The laptop scrolls my recent commits.</sub>
 
-[Interactive studio](https://raw.githubusercontent.com/santjsx/santjsx/main/.github/studio/interactive.svg) · [GitHub](https://github.com/santjsx) · [Website](https://santhoshh.xyz/) · [X](https://x.com/Santhoshh_void)
+[Interactive studio · Live IST clock](https://santjsx.github.io/santjsx/) · [GitHub](https://github.com/santjsx) · [Website](https://santhoshh.xyz/) · [X](https://x.com/Santhoshh_void)
 
 <img src="./.github/studio/about.svg" width="100%" alt="Santhosh Reddy (@santjsx) — Frontend Developer and Creative Builder based in India. I build web and mobile interfaces with code and AI-assisted workflows. Open to work." />
 

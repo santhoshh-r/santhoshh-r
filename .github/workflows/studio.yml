@@ -2,7 +2,7 @@ name: Refresh profile studio
 on:
   workflow_dispatch:
   schedule:
-    - cron: '17 * * * *'
+    - cron: '3,18,33,48 * * * *'
 permissions:
   contents: write
 jobs:
