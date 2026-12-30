@@ -9,6 +9,11 @@
   <style>
     text{font:25px "Helvetica Neue",Arial,sans-serif;letter-spacing:-.6px;fill:#191a18}
     @media(max-width:260px){text{font-size:35px}.rail{transform:translateX(21.25px)}}
+    /* Percentages follow the full gradient ellipse, even in a cropped link. */
+    @media (prefers-reduced-motion:no-preference){
+      ellipse{transform-box:fill-box;animation:drift 36s ease-in-out -8s infinite alternate}
+      @keyframes drift{to{transform:translate(-50%,-3%)}}
+    }
   </style>
   <rect width="450" height="80" fill="#f7f7f5"/>
   <ellipse cx="369" cy="-368" rx="675" ry="720" fill="url(#wash)"/>

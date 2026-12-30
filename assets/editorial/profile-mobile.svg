@@ -11,9 +11,10 @@
   </defs>
   <style>
     text{font-family:"Helvetica Neue",Arial,sans-serif;fill:#191a18}
+    /* Percentages follow the full gradient ellipse, even in a cropped link. */
     @media (prefers-reduced-motion:no-preference){
-      .light{animation:drift 14s ease-in-out infinite alternate}
-      @keyframes drift{to{transform:translate(-42px,-21px)}}
+      ellipse{transform-box:fill-box;animation:drift 36s ease-in-out -8s infinite alternate}
+      @keyframes drift{to{transform:translate(-50%,-3%)}}
     }
   </style>
   <rect width="480" height="292" fill="#f7f7f5"/>

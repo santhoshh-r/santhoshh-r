@@ -12,6 +12,11 @@
     .index{font:16px "Courier New",monospace;letter-spacing:.35px}
     .number{font-size:68px;letter-spacing:-3px}
     .label{fill:#495348}
+    /* Percentages follow the full gradient ellipse, even in a cropped link. */
+    @media (prefers-reduced-motion:no-preference){
+      ellipse{transform-box:fill-box;animation:drift 36s ease-in-out -8s infinite alternate}
+      @keyframes drift{to{transform:translate(-50%,-3%)}}
+    }
   </style>
   <rect width="900" height="288" fill="#f7f7f5"/>
   <ellipse cx="819" cy="0" rx="675" ry="720" fill="url(#wash)"/>
