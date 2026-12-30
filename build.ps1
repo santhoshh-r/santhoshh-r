@@ -17,22 +17,30 @@ try {
     if ($commits.incomplete_results -ne $false -or $null -eq $commits.total_count -or !$repos.Count -or !$languages.Count) {
         throw 'Incomplete GitHub profile data'
     }
-    $source = Get-Content readme.source.md -Raw -Encoding UTF8
-    $result = $source.Replace('{{repos}}', [string]$repos.Count).Replace('{{languages}}', [string]$languages.Count).Replace('{{commits}}', [string]$commits.total_count)
-    if ($result.Contains('{{')) { throw 'Unresolved README placeholders' }
-    foreach ($variant in "profile", "profile-mobile") {
-        [void][xml](Get-Content "assets/$variant.svg" -Raw -Encoding UTF8)
-    }
-    $previous = if (Test-Path README.md) { Get-Content README.md -Raw -Encoding UTF8 } else { "" }
-    if ($previous -ceq $result) { return }
-    if ($StatsOnly) {
-        # A scheduled run may only change the three counts.
-        $counts = '\*\*\d+\*\*&nbsp;(?=public repos|languages|commits)'
-        if (($previous -replace $counts, '') -cne ($result -replace $counts, '')) {
-            throw 'README differs from its template. Run build.ps1 to publish design changes.'
+    # Render all three outputs from the same snapshot before writing any files.
+    $outputs = @{}
+    foreach ($file in 'README.md','assets/details.svg','assets/details-mobile.svg') {
+        $template = if ($file -eq 'README.md') { 'readme.source.md' } else { $file.Replace('.svg','.template.svg') }
+        $source = Get-Content $template -Raw -Encoding UTF8
+        $result = $source.Replace('{{repos}}', [string]$repos.Count).Replace('{{languages}}', [string]$languages.Count).Replace('{{commits}}', [string]$commits.total_count)
+        if ($result.Contains('{{')) { throw "Unresolved placeholders in $template" }
+        if ($file.EndsWith('.svg')) { [void][xml]$result }
+        $previous = if (Test-Path $file) { Get-Content $file -Raw -Encoding UTF8 } else { '' }
+        if ($previous -ceq $result) { continue }
+        if ($StatsOnly) {
+            $pattern = [regex]::Escape($source)
+            foreach ($field in '{{repos}}','{{languages}}','{{commits}}') {
+                $pattern = $pattern.Replace([regex]::Escape($field), '[0-9]+')
+            }
+            if ($previous -cnotmatch ("\A" + $pattern + "\z")) {
+                throw "Unexpected design change in $file. Run build.ps1 to publish template changes."
+            }
         }
+        $outputs[$file] = $result
     }
-    [IO.File]::WriteAllText("$PSScriptRoot/README.md", $result)
+    foreach ($file in $outputs.Keys) {
+        [IO.File]::WriteAllText("$PSScriptRoot/$file", $outputs[$file])
+    }
 }
 finally {
     Pop-Location

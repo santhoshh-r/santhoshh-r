@@ -5,15 +5,4 @@
   </picture>
 </a>
 
-[Portfolio](https://santhoshh.xyz/) &nbsp; [Email](mailto:heysanthoshreddy@gmail.com) &nbsp; [Uiverse](https://uiverse.io/profile/santhosh_2608) &nbsp; [X](https://x.com/Santhoshh_void) &nbsp; [Instagram](https://www.instagram.com/santhoshreddy.ig/) &nbsp; [Last.fm](https://www.last.fm/user/santhoshh25)
-
-**40**&nbsp;public repos &nbsp; · &nbsp; **9**&nbsp;languages &nbsp; · &nbsp; **532**&nbsp;commits
-
-<details>
-<summary>Stack and tools</summary>
-
-I use TypeScript, JavaScript, HTML and CSS with React, Next.js and Astro. My everyday tools are Vite, Git, GitHub and VS Code.
-
-The counts above cover public repositories, distinct primary languages and public commits indexed by GitHub. [Daily updates](https://github.com/santjsx/santjsx/actions/workflows/profile-stats.yml)
-
-</details>
+<a href="https://github.com/santjsx/santjsx/actions/workflows/profile-stats.yml"><picture><source media="(max-width: 600px)" srcset="./assets/details-mobile.svg"><img width="100%" src="./assets/details.svg" alt="Stack — TypeScript, JavaScript, HTML, CSS, React, Next.js, Astro, Vite, Git, GitHub and VS Code. GitHub — 40 public repositories, 9 primary languages and 532 public commits indexed by GitHub. View daily updates."></picture></a><br><a href="https://santhoshh.xyz/"><img src="./assets/link-portfolio.svg" width="50%" alt="Portfolio"></a><a href="mailto:heysanthoshreddy@gmail.com"><img src="./assets/link-email.svg" width="50%" alt="Email"></a><br><a href="https://uiverse.io/profile/santhosh_2608"><img src="./assets/link-uiverse.svg" width="50%" alt="Uiverse"></a><a href="https://x.com/Santhoshh_void"><img src="./assets/link-x.svg" width="50%" alt="X"></a><br><a href="https://www.instagram.com/santhoshreddy.ig/"><img src="./assets/link-instagram.svg" width="50%" alt="Instagram"></a><a href="https://www.last.fm/user/santhoshh25"><img src="./assets/link-lastfm.svg" width="50%" alt="Last.fm"></a>

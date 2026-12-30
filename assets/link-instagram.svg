@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="450" height="80" viewBox="0 0 450 80">
+  <style>
+    text{font:25px "Helvetica Neue",Arial,sans-serif;letter-spacing:-.6px;fill:#191a18}
+    @media(max-width:260px){text{font-size:35px}}
+  </style>
+  <rect width="450" height="80" fill="#f7f7f5"/>
+  <path d="M0 .5H450M449.5 0V80" stroke="#242a20" stroke-opacity=".22"/>
+  <text x="64" y="41" dominant-baseline="central">Instagram</text>
+  <path transform="translate(393 40)" d="M-9 9L9-9M-7-9H9V7" fill="none" stroke="#191a18" stroke-width="1.8"/>
+</svg>

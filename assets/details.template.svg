@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="508" viewBox="0 0 900 508">
+  <defs>
+    <radialGradient id="wash">
+      <stop stop-color="#c5dfb0"/><stop offset="1" stop-color="#dcebd2" stop-opacity="0"/>
+    </radialGradient>
+    <path id="mark" d="M0-12Q0 0 12 0Q0 0 0 12Q0 0-12 0Q0 0 0-12Z"/>
+  </defs>
+  <style>
+    text{font:23px "Helvetica Neue",Arial,sans-serif;letter-spacing:-.45px;fill:#191a18}
+    .index{font:16px "Courier New",monospace;letter-spacing:.35px}
+    .number{font-size:68px;letter-spacing:-3px}
+    .label{fill:#495348}
+  </style>
+  <rect width="900" height="508" fill="#f7f7f5"/>
+  <ellipse cx="844" cy="-50" rx="600" ry="430" fill="url(#wash)"/>
+  <path d="M0 220H900M0 429H900M785 0V508" stroke="#242a20" stroke-opacity=".22"/>
+  <g fill="#adb4a6"><use href="#mark" x="785" y="220"/><use href="#mark" x="785" y="429"/></g>
+  <text class="index" x="65" y="53">[ STACK ]</text>
+  <g class="labels">
+    <text class="label" x="64" y="101">Languages</text>
+    <text class="label" x="64" y="138">Frameworks</text>
+    <text class="label" x="64" y="175">Tools</text>
+  </g>
+  <text x="254" y="101">TypeScript, JavaScript, HTML, CSS</text>
+  <text x="254" y="138">React, Next.js, Astro</text>
+  <text x="254" y="175">Vite, Git, GitHub, VS Code</text>
+  <text class="index" x="65" y="272">[ GITHUB ]</text>
+  <text class="index" x="738" y="272" text-anchor="end">Updated daily</text>
+  <text class="number" x="61" y="351">{{repos}}</text>
+  <text class="number" x="307" y="351">{{languages}}</text>
+  <text class="number" x="551" y="351">{{commits}}</text>
+  <text class="label" x="64" y="388">Public repos</text>
+  <text class="label" x="310" y="388">Primary languages</text>
+  <text class="label" x="554" y="388">Public commits</text>
+  <text class="index" x="65" y="478">[ CONNECT ]</text>
+</svg>
