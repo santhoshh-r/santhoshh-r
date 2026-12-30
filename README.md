@@ -1,12 +1,11 @@
-<a href="https://santhoshh.xyz/"><img src="./.github/assets/readme-aura-component-0-3c2e585e.svg" alt="Santhosh Reddy (@santjsx) — Frontend developer based in India. Open to work." width="100%" /></a>
+<a href="https://santhoshh.xyz/"><img src="./assets/star-river.svg" width="100%" alt="Santhosh Reddy — Frontend developer based in India. Open to work." /></a>
 
-<img src="./.github/assets/readme-aura-component-1-c2796e5c.svg" alt="I build web interfaces and experiment with motion and Android apps. Languages — TypeScript, JavaScript, HTML, CSS. Frameworks — React, Next.js, Astro. Tools — Vite, Git, GitHub, VS Code. GitHub activity — 40 public repositories, 9 primary languages, 530 public commits indexed by GitHub." width="100%" />
+I build web interfaces and Android apps with a focus on motion.
 
-<p align="center">
-  <a href="https://santhoshh.xyz/"><img src="./.github/assets/readme-aura-component-2-ed392c4e.svg" alt="Portfolio" /></a>
-  <a href="mailto:heysanthoshreddy@gmail.com"><img src="./.github/assets/readme-aura-component-3-38c723ec.svg" alt="Email" /></a>
-  <a href="https://uiverse.io/profile/santhosh_2608"><img src="./.github/assets/readme-aura-component-4-7c5f0b6f.svg" alt="Uiverse" /></a>
-  <a href="https://x.com/Santhoshh_void"><img src="./.github/assets/readme-aura-component-5-58bfa797.svg" alt="X" /></a>
-  <a href="https://www.instagram.com/santhoshreddy.ig/"><img src="./.github/assets/readme-aura-component-6-bc8c8be0.svg" alt="Instagram" /></a>
-  <a href="https://www.last.fm/user/santhoshh25"><img src="./.github/assets/readme-aura-component-7-254c1702.svg" alt="Last.fm" /></a>
-</p>
+**Code** &nbsp; TypeScript, JavaScript, HTML, CSS<br>
+**Stack** &nbsp; React, Next.js, Astro, Vite<br>
+**Tools** &nbsp; Git, GitHub, VS Code
+
+**40**&nbsp;repos · **9**&nbsp;languages · **530**&nbsp;commits
+
+<sub>[Portfolio](https://santhoshh.xyz/) · [Email](mailto:heysanthoshreddy@gmail.com) · [Uiverse](https://uiverse.io/profile/santhosh_2608) · [X](https://x.com/Santhoshh_void) · [Instagram](https://www.instagram.com/santhoshreddy.ig/) · [Last.fm](https://www.last.fm/user/santhoshh25)</sub>

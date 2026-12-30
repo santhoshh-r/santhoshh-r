@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 350" width="960" height="350" role="img" aria-labelledby="title desc">
+  <title id="title">Santhosh Reddy · Frontend developer based in India</title>
+  <desc id="desc">A luminous river winds between green hills under a starry blue sky. Open to work.</desc>
+  <defs>
+    <clipPath id="frame"><rect width="960" height="350" rx="22"/></clipPath>
+    <linearGradient id="sky" x2=".25" y2="1">
+      <stop stop-color="#11294c"/><stop offset=".32" stop-color="#285791"/>
+      <stop offset=".58" stop-color="#4c7fc0"/><stop offset=".82" stop-color="#b7ccec"/><stop offset="1" stop-color="#f6ba9c"/>
+    </linearGradient>
+    <radialGradient id="sun">
+      <stop stop-color="#fff8ea"/><stop offset=".25" stop-color="#f6ba9c" stop-opacity=".96"/>
+      <stop offset=".62" stop-color="#f7c5c4" stop-opacity=".47"/><stop offset="1" stop-color="#ffc5ba" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="meadow" x1=".45" y1="0" x2=".35" y2="1">
+      <stop stop-color="#162f2b"/><stop offset=".2" stop-color="#35693f"/>
+      <stop offset=".36" stop-color="#648439"/><stop offset=".68" stop-color="#233f22"/><stop offset="1" stop-color="#102312"/>
+    </linearGradient>
+    <linearGradient id="bank" x1=".65" y1="0" x2=".58" y2="1">
+      <stop stop-color="#16251b"/><stop offset=".22" stop-color="#234729"/>
+      <stop offset=".5" stop-color="#102312"/><stop offset=".8" stop-color="#375925"/><stop offset="1" stop-color="#152b1c"/>
+    </linearGradient>
+    <linearGradient id="water" x1=".12" y1=".32" x2=".89" y2=".71">
+      <stop stop-color="#ff8b3f"/><stop offset=".25" stop-color="#f6ba9c"/>
+      <stop offset=".38" stop-color="#fff1ee"/><stop offset=".56" stop-color="#b7ccec"/>
+      <stop offset=".76" stop-color="#4c7fc0"/><stop offset="1" stop-color="#153755"/>
+    </linearGradient>
+    <linearGradient id="shade">
+      <stop stop-color="#071a2d" stop-opacity=".74"/><stop offset=".55" stop-color="#0b2034" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="mist" x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="12"/></filter>
+    <filter id="soft" x="-30%" y="-40%" width="160%" height="180%"><feGaussianBlur stdDeviation="3.5"/></filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <radialGradient id="halo"><stop stop-color="#fff"/><stop offset=".18" stop-color="#ffebd3" stop-opacity=".7"/><stop offset="1" stop-color="#ffd1b0" stop-opacity="0"/></radialGradient>
+    <g id="spark">
+      <circle r="16" fill="url(#halo)"/>
+      <path d="M0-23L1-1 22 0 1 1 0 23-1 1-22 0-1-1Z" fill="#fffcef"/>
+    </g>
+    <path id="river" d="M795 204C732 210 589 211 639 226C676 237 798 232 766 252C728 276 480 288 658 378H368C325 280 690 271 738 251C775 236 655 240 622 227C570 207 742 209 795 204Z"/>
+  </defs>
+  <style>
+    @media (prefers-reduced-motion:no-preference){
+      .stars{animation:twinkle 5s ease-in-out infinite alternate}
+      .late{animation-delay:-5s;animation-duration:7s}
+      @keyframes twinkle{from{opacity:.42}to{opacity:1}}
+    }
+  </style>
+  <g clip-path="url(#frame)">
+    <rect width="960" height="350" fill="#102312"/>
+    <rect width="960" height="237" fill="url(#sky)"/>
+    <ellipse cx="765" cy="209" rx="316" ry="78" fill="url(#sun)"/>
+    <g filter="url(#mist)" fill="#ffe3d4">
+      <path d="M307 142Q621 155 723 207Q649 181 307 142Z" opacity=".68"/>
+      <path d="M548 197Q650 192 748 208L640 209Z"/>
+    </g>
+    <path d="M0 183Q96 161 272 194T750 207L960 210V350H0Z" fill="url(#meadow)"/>
+    <path d="M0 211Q256 176 611 227Q272 210 0 280Z" fill="#88a847" opacity=".58" filter="url(#mist)"/>
+    <path d="M979 186Q900 192 765 207C475 221 751 225 759 245Q735 265 521 314L630 370H979Z" fill="url(#bank)" filter="url(#soft)"/>
+    <path d="M1010 269Q801 213 635 221Q843 217 1010 244Z" fill="#6f973b" opacity=".55" filter="url(#mist)"/>
+    <path d="M466 355C325 289 755 253 749 248Q459 253 190 350Z" fill="#b1b53b" filter="url(#mist)" opacity=".68"/>
+    <path d="M988 353Q660 246 747 248Q526 290 988 353Z" fill="#749e35" filter="url(#mist)" opacity=".65"/>
+    <use href="#river" fill="#ffc685" filter="url(#mist)"/>
+    <use href="#river" fill="url(#water)" filter="url(#soft)"/>
+    <path d="M781 205C709 211 575 212 632 226C665 236 789 235 752 250C690 274 371 286 507 370" stroke="#fff3e8" stroke-width="3" fill="none" filter="url(#soft)"/>
+    <path d="M0 237Q206 219 433 381H0Z" fill="#102312" filter="url(#mist)" opacity=".84"/>
+    <rect width="960" height="350" fill="url(#shade)"/>
+    <rect width="960" height="350" filter="url(#grain)" opacity=".42" style="mix-blend-mode:soft-light"/>
+    <g fill="#fff" opacity=".66">
+      <circle cx="521" cy="44" r=".95"/><circle cx="553" cy="120" r="1.1"/><circle cx="667" cy="27" r=".8"/>
+      <circle cx="750" cy="99" r="1"/><circle cx="836" cy="42" r="1"/><circle cx="869" cy="121" r=".8"/>
+      <circle cx="498" cy="171" r=".9"/><circle cx="919" cy="61" r="1"/><circle cx="707" cy="147" r=".8"/>
+      <circle cx="347" cy="275" r="1.2"/><circle cx="882" cy="294" r="1.2"/>
+    </g>
+    <g class="stars">
+      <use href="#spark" transform="translate(640 96) scale(1.08)"/>
+      <use href="#spark" transform="translate(815 71) scale(.36)"/>
+      <use href="#spark" transform="translate(491 222) scale(.46)"/>
+    </g>
+    <g class="stars late">
+      <use href="#spark" transform="translate(603 139) scale(.26)"/>
+      <use href="#spark" transform="translate(873 95) scale(.5)"/>
+      <use href="#spark" transform="translate(805 305) scale(.86)"/>
+      <use href="#spark" transform="translate(661 266) scale(.32)"/>
+    </g>
+    <g font-family="Arial,Helvetica,sans-serif" fill="#fff">
+      <text x="48" y="101" font-size="68" font-weight="500" letter-spacing="-3">Santhosh Reddy</text>
+      <text x="51" y="144" font-size="26" letter-spacing="-.55" fill="#edf4ff">Frontend developer based in India</text>
+      <circle cx="57" cy="297" r="5" fill="#f6ba9c"/>
+      <text x="73" y="304" font-size="23" fill="#fff5ed">Open to work</text>
+    </g>
+  </g>
+</svg>
