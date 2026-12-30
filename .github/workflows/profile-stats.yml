@@ -1,0 +1,40 @@
+name: Refresh profile statistics
+on:
+  schedule:
+    - cron: '23 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+concurrency: profile-stats
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Refresh the GitHub activity row
+        shell: pwsh
+        env:
+          PROFILE_TOKEN: ${{ github.token }}
+        run: |
+          $token = $env:PROFILE_TOKEN
+          Remove-Item Env:PROFILE_TOKEN
+          ./build.ps1 -StatsOnly -ApiToken $token
+      - name: Publish changed statistics
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- README.md '.github/assets/readme-aura-component-1-*.svg'
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Refresh public GitHub statistics"
+          gh auth setup-git
+          git push origin HEAD:main

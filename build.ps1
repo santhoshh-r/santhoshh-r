@@ -1,17 +1,30 @@
+param([switch]$StatsOnly, [string]$ApiToken)
 $ErrorActionPreference = 'Stop'
 Push-Location $PSScriptRoot
 $temp = [IO.Path]::GetTempFileName()
 try {
+    $headers = @{}
+    if ($ApiToken) { $headers.Authorization = "Bearer $ApiToken" }
     $repos = @()
     $page = 1
     do {
-        $batch = Invoke-RestMethod "https://api.github.com/users/santjsx/repos?type=owner&per_page=100&page=$page"
+        $batch = Invoke-RestMethod "https://api.github.com/users/santjsx/repos?type=owner&sort=full_name&per_page=100&page=$page" -Headers $headers
         $repos += $batch
         $page++
     } while ($batch.Count -eq 100)
     $languages = @($repos.language | Where-Object { $_ } | Sort-Object -Unique)
-    $commits = Invoke-RestMethod 'https://api.github.com/search/commits?q=author:santjsx&per_page=1'
-    if ($commits.incomplete_results) { throw 'Incomplete GitHub commit count' }
+    $commits = Invoke-RestMethod 'https://api.github.com/search/commits?q=author:santjsx&per_page=1' -Headers $headers
+    if ($commits.incomplete_results -ne $false -or $null -eq $commits.total_count -or !$repos.Count -or !$languages.Count) {
+        throw 'Incomplete GitHub profile data'
+    }
+    $previous = if (Test-Path README.md) { Get-Content README.md -Raw -Encoding UTF8 } else { '' }
+    $stats = "$($repos.Count) public repositories, $($languages.Count) primary languages, $($commits.total_count) public commits indexed by GitHub."
+    Write-Host $stats
+    if ($StatsOnly -and $previous.Contains($stats)) { return }
+    if ($StatsOnly) {
+        # Render outside the checkout so Aura cannot overwrite other components.
+        $renderDir = [IO.Directory]::CreateDirectory("$temp.render").FullName
+    }
     $source = Get-Content readme.source.md -Raw -Encoding UTF8
     $source = $source.Replace('  {{button}}', (Get-Content assets/social-button.jsx -Raw).TrimEnd())
     $source = $source.Replace('{{repos}}', [string]$repos.Count).Replace('{{languages}}', [string]$languages.Count).Replace('{{commits}}', [string]$commits.total_count)
@@ -28,7 +41,9 @@ try {
         'data:image/svg+xml;base64,' + [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($mark))
     })
     [IO.File]::WriteAllText($temp, $source.Replace('{{portrait}}', "data:image/gif;base64,$gif"))
-    npm.cmd exec --yes --ignore-scripts --package=readme-aura@1.0.20 -- readme-aura build --source $temp
+    $npm = if ($env:OS -eq 'Windows_NT') { 'npm.cmd' } else { 'npm' }
+    if ($StatsOnly) { Set-Location -LiteralPath $renderDir }
+    & $npm exec --yes --ignore-scripts --package=readme-aura@1.0.20 -- readme-aura build --source $temp
     if ($LASTEXITCODE) { throw 'Aura build failed' }
 
     # Aura generates separate SVGs. Keep each social link clickable and allow wrapping.
@@ -71,9 +86,21 @@ try {
         if ($link) { '<a href="{0}">{1}</a>' -f $link, $image } else { $image }
     }
     $result = ($cards[0..1] -join "`n`n") + "`n`n<p align=`"center`">`n  " + ($cards[2..($cards.Count-1)] -join "`n  ") + "`n</p>`n"
+    if ($StatsOnly) {
+        $pattern = '<img src="\./\.github/assets/readme-aura-component-1-[\da-f]+\.svg"[^>]+/>'
+        $old = [regex]::Match($previous, $pattern).Value
+        if (!$old -or !$cards[1].Contains($stats)) { throw 'Unexpected profile card format' }
+        $oldPath = $old.Split('"')[1]
+        $newPath = $cards[1].Split('"')[1]
+        [void][xml](Get-Content -LiteralPath $newPath -Raw -Encoding UTF8)
+        Copy-Item -LiteralPath $newPath -Destination "$PSScriptRoot/$newPath"
+        $result = $previous.Replace($old, $cards[1])
+    }
     [IO.File]::WriteAllText("$PSScriptRoot/README.md", $result)
+    if ($StatsOnly -and $oldPath -ne $newPath) { [IO.File]::Delete("$PSScriptRoot/$oldPath") }
 }
 finally {
     [IO.File]::Delete($temp)
     Pop-Location
+    if ($StatsOnly -and $renderDir -eq "$temp.render") { [IO.Directory]::Delete($renderDir, $true) }
 }
