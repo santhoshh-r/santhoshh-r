@@ -1,12 +1,19 @@
-<a href="https://santhoshh.xyz/"><img src="./.github/assets/readme-aura-component-0-af5594f2.svg" alt="Santhosh Reddy (@santjsx) — Frontend developer based in India. Open to work." width="100%" /></a>
+<a href="https://santhoshh.xyz/">
+  <picture>
+    <source media="(max-width: 600px)" srcset="./assets/profile-mobile.svg">
+    <img width="100%" src="./assets/profile.svg" alt="Santhosh Reddy, frontend developer based in India. Open to work. I build web interfaces and Android apps, including VoidFrame and Line. Visit my portfolio.">
+  </picture>
+</a>
 
-<img src="./.github/assets/readme-aura-component-1-5d151eea.svg" alt="I build web interfaces and experiment with motion and Android apps. Languages — TypeScript, JavaScript, HTML, CSS. Frameworks — React, Next.js, Astro. Tools — Vite, Git, GitHub, VS Code. GitHub activity — 40 public repositories, 9 primary languages, 531 public commits indexed by GitHub." width="100%" />
+[Portfolio](https://santhoshh.xyz/) &nbsp; [Email](mailto:heysanthoshreddy@gmail.com) &nbsp; [Uiverse](https://uiverse.io/profile/santhosh_2608) &nbsp; [X](https://x.com/Santhoshh_void) &nbsp; [Instagram](https://www.instagram.com/santhoshreddy.ig/) &nbsp; [Last.fm](https://www.last.fm/user/santhoshh25)
 
-<p align="center">
-  <a href="https://santhoshh.xyz/"><img src="./.github/assets/readme-aura-component-2-d3862c06.svg" alt="Portfolio" /></a>
-  <a href="mailto:heysanthoshreddy@gmail.com"><img src="./.github/assets/readme-aura-component-3-c71f7f27.svg" alt="Email" /></a>
-  <a href="https://uiverse.io/profile/santhosh_2608"><img src="./.github/assets/readme-aura-component-4-769c7375.svg" alt="Uiverse" /></a>
-  <a href="https://x.com/Santhoshh_void"><img src="./.github/assets/readme-aura-component-5-3879a30e.svg" alt="X" /></a>
-  <a href="https://www.instagram.com/santhoshreddy.ig/"><img src="./.github/assets/readme-aura-component-6-39830406.svg" alt="Instagram" /></a>
-  <a href="https://www.last.fm/user/santhoshh25"><img src="./.github/assets/readme-aura-component-7-2cefb178.svg" alt="Last.fm" /></a>
-</p>
+**40**&nbsp;public repos &nbsp; · &nbsp; **9**&nbsp;languages &nbsp; · &nbsp; **532**&nbsp;commits
+
+<details>
+<summary>Stack and tools</summary>
+
+I use TypeScript, JavaScript, HTML and CSS with React, Next.js and Astro. My everyday tools are Vite, Git, GitHub and VS Code.
+
+The counts above cover public repositories, distinct primary languages and public commits indexed by GitHub. [Daily updates](https://github.com/santjsx/santjsx/actions/workflows/profile-stats.yml)
+
+</details>
