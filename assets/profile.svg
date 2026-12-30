@@ -17,7 +17,8 @@
     }
   </style>
   <rect width="900" height="405" fill="#f7f7f5"/>
-  <ellipse class="light" cx="819" cy="385" rx="615" ry="395" fill="url(#wash)"/>
+  <ellipse cx="819" cy="405" rx="675" ry="450" fill="url(#wash)"/>
+  <ellipse class="light" cx="765" cy="259" rx="397" ry="146" opacity=".34" fill="url(#wash)"/>
   <path d="M0 228H900M785 0V405" stroke="#242a20" stroke-opacity=".22"/>
   <use href="#mark" x="785" y="228" fill="#adb4a6"/>
   <text x="55" y="170" font-size="158" letter-spacing="-9">Santhosh</text>

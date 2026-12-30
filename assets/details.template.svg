@@ -1,7 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="288" viewBox="0 0 900 288">
   <defs>
     <radialGradient id="wash">
-      <stop stop-color="#c5dfb0"/><stop offset="1" stop-color="#dcebd2" stop-opacity="0"/>
+      <stop stop-color="#bedca7"/>
+      <stop offset=".38" stop-color="#cfe4bd"/>
+      <stop offset="1" stop-color="#dcebd2" stop-opacity="0"/>
     </radialGradient>
     <path id="mark" d="M0-12Q0 0 12 0Q0 0 0 12Q0 0-12 0Q0 0 0-12Z"/>
   </defs>
@@ -12,7 +14,7 @@
     .label{fill:#495348}
   </style>
   <rect width="900" height="288" fill="#f7f7f5"/>
-  <ellipse cx="844" cy="-50" rx="600" ry="430" fill="url(#wash)"/>
+  <ellipse cx="819" cy="0" rx="675" ry="720" fill="url(#wash)"/>
   <path d="M0 209H900M785 0V288" stroke="#242a20" stroke-opacity=".22"/>
   <use href="#mark" x="785" y="209" fill="#adb4a6"/>
   <text class="index" x="65" y="52">[ GITHUB ]</text>

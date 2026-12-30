@@ -1,9 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="450" height="80" viewBox="0 0 450 80">
+  <defs>
+    <radialGradient id="wash">
+      <stop stop-color="#bedca7"/>
+      <stop offset=".38" stop-color="#cfe4bd"/>
+      <stop offset="1" stop-color="#dcebd2" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
   <style>
     text{font:25px "Helvetica Neue",Arial,sans-serif;letter-spacing:-.6px;fill:#191a18}
     @media(max-width:260px){text{font-size:35px}.rail{transform:translateX(21.25px)}}
   </style>
   <rect width="450" height="80" fill="#f7f7f5"/>
+  <ellipse cx="369" cy="-448" rx="675" ry="720" fill="url(#wash)"/>
   <path d="M0 .5H450" stroke="#242a20" stroke-opacity=".22"/>
   <path class="rail" d="M335 0V80" stroke="#242a20" stroke-opacity=".22"/>
   <text x="36" y="41" dominant-baseline="central">Last.fm</text>
