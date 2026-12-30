@@ -163,11 +163,16 @@ const books=languages.map((lang,i)=>{
   const w=48/languages.length,x=312+w*i,h=[23,19,25,22,24][i%5]
   return `<g><title>${esc(lang)}</title>${rect(x,72-h,w-.4,h,['#966dcc','#4e87bc','#26978e','#d46742','#efb757'][i%5],.6)+rect(x,75-h,w-.4,1,'#192337')+rect(x+1,73-h,.55,h-2,'#ffffff44')}</g>`
 }).join('')
+// The README records the build instant. Pages replaces these fields every second.
+const builtAt=new Date()
+const zone={timeZone:'Asia/Kolkata'}
+const buildTime=builtAt.toLocaleTimeString('en-GB',{...zone,hourCycle:'h23',timeStyle:'medium'})
+const buildDate=builtAt.toLocaleDateString('en-GB',{...zone,dateStyle:'medium'})
 const digital=rect(365,43,58,29,'url(#frame)',3)+rect(367,45,54,25,'#09141b',2)
   +`<g id="shelf-clock" text-anchor="middle" font-family="monospace">
-    <text id="clock-label" x="394" y="51" font-size="5" fill="#8db7bf">OPEN LIVE IST</text>
-    <text id="clock-value" x="394" y="62" font-size="9.6" font-weight="bold" fill="#84ffe2">CLOCK ↗</text>
-    <text id="clock-date" x="394" y="68" font-size="4.8" fill="#a3cfd4">HYDERABAD</text>
+    <text id="clock-label" x="394" y="51" font-size="5" fill="#8db7bf">UPDATED · IST</text>
+    <text id="clock-value" x="394" y="62" font-size="9.6" font-weight="bold" fill="#84ffe2">${buildTime}</text>
+    <text id="clock-date" x="394" y="68" font-size="4.8" fill="#a3cfd4">${buildDate}</text>
   </g>`
 
 const fur='#dc944f', cream='#ffe0ae', brown='#89492d', ink='#281e24'
