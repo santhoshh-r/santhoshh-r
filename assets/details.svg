@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="508" viewBox="0 0 900 508">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="288" viewBox="0 0 900 288">
   <defs>
     <radialGradient id="wash">
       <stop stop-color="#c5dfb0"/><stop offset="1" stop-color="#dcebd2" stop-opacity="0"/>
@@ -11,26 +11,17 @@
     .number{font-size:68px;letter-spacing:-3px}
     .label{fill:#495348}
   </style>
-  <rect width="900" height="508" fill="#f7f7f5"/>
+  <rect width="900" height="288" fill="#f7f7f5"/>
   <ellipse cx="844" cy="-50" rx="600" ry="430" fill="url(#wash)"/>
-  <path d="M0 220H900M0 429H900M785 0V508" stroke="#242a20" stroke-opacity=".22"/>
-  <g fill="#adb4a6"><use href="#mark" x="785" y="220"/><use href="#mark" x="785" y="429"/></g>
-  <text class="index" x="65" y="53">[ STACK ]</text>
-  <g class="labels">
-    <text class="label" x="64" y="101">Languages</text>
-    <text class="label" x="64" y="138">Frameworks</text>
-    <text class="label" x="64" y="175">Tools</text>
-  </g>
-  <text x="254" y="101">TypeScript, JavaScript, HTML, CSS</text>
-  <text x="254" y="138">React, Next.js, Astro</text>
-  <text x="254" y="175">Vite, Git, GitHub, VS Code</text>
-  <text class="index" x="65" y="272">[ GITHUB ]</text>
-  <text class="index" x="738" y="272" text-anchor="end">Updated daily</text>
-  <text class="number" x="61" y="351">40</text>
-  <text class="number" x="307" y="351">9</text>
-  <text class="number" x="551" y="351">533</text>
-  <text class="label" x="64" y="388">Public repos</text>
-  <text class="label" x="310" y="388">Primary languages</text>
-  <text class="label" x="554" y="388">Public commits</text>
-  <text class="index" x="65" y="478">[ CONNECT ]</text>
+  <path d="M0 209H900M785 0V288" stroke="#242a20" stroke-opacity=".22"/>
+  <use href="#mark" x="785" y="209" fill="#adb4a6"/>
+  <text class="index" x="65" y="52">[ GITHUB ]</text>
+  <text class="index" x="738" y="52" text-anchor="end">Updated daily</text>
+  <text class="number" x="61" y="131">40</text>
+  <text class="number" x="307" y="131">9</text>
+  <text class="number" x="551" y="131">535</text>
+  <text class="label" x="64" y="168">Public repos</text>
+  <text class="label" x="310" y="168">Primary languages</text>
+  <text class="label" x="554" y="168">Public commits</text>
+  <text class="index" x="65" y="258">[ CONNECT ]</text>
 </svg>

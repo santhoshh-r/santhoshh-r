@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="636" viewBox="0 0 900 636" role="img" aria-labelledby="title description">
-  <title id="title">Santhosh Reddy, frontend developer based in India.</title>
-  <desc id="description">Just a developer figuring things out by building them. Open to work. I build web interfaces and Android apps. My projects include VoidFrame, a scroll-driven web story, and Line, a custom Android dialer.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="405" viewBox="0 0 900 405" role="img" aria-labelledby="title description">
+  <title id="title">Santhosh</title>
+  <desc id="description">Just a developer figuring things out by building them.</desc>
   <defs>
     <radialGradient id="wash">
       <stop stop-color="#bedca7"/>
@@ -11,25 +11,18 @@
   </defs>
   <style>
     text{font-family:"Helvetica Neue",Arial,sans-serif;fill:#191a18}
-    .headline{font-size:82px;letter-spacing:-4.1px}
-    .note{font-size:23px;letter-spacing:-.45px}
-    .index{font:16px "Courier New",monospace;letter-spacing:.35px}
     @media (prefers-reduced-motion:no-preference){
       .light{animation:drift 14s ease-in-out infinite alternate}
       @keyframes drift{to{transform:translate(-85px,-36px)}}
     }
   </style>
-  <rect width="900" height="636" fill="#f7f7f5"/>
-  <ellipse class="light" cx="819" cy="565" rx="615" ry="422" fill="url(#wash)"/>
-  <path d="M0 365H900M785 0V636" stroke="#242a20" stroke-opacity=".22"/>
-  <use href="#mark" x="785" y="365" fill="#adb4a6"/>
-  <text class="note" x="64" y="53" font-weight="bold">Santhosh Reddy</text>
-  <text class="index" x="737" y="52" text-anchor="end">Frontend developer in India</text>
-  <text class="headline" x="59" y="142">Just a developer</text>
-  <text class="headline" x="59" y="225">figuring things out</text>
-  <text class="headline" x="59" y="308">by building them.</text>
-  <text class="index" x="65" y="442">[ OPEN TO WORK ]</text>
-  <text class="note" x="64" y="489">I build web interfaces and Android apps.</text>
-  <text class="note" x="64" y="520">My projects include VoidFrame, a scroll-driven</text>
-  <text class="note" x="64" y="551">web story, and Line, a custom Android dialer.</text>
+  <rect width="900" height="405" fill="#f7f7f5"/>
+  <ellipse class="light" cx="819" cy="385" rx="615" ry="395" fill="url(#wash)"/>
+  <path d="M0 228H900M785 0V405" stroke="#242a20" stroke-opacity=".22"/>
+  <use href="#mark" x="785" y="228" fill="#adb4a6"/>
+  <text x="55" y="170" font-size="158" letter-spacing="-9">Santhosh</text>
+  <g font-size="42" letter-spacing="-1.65">
+    <text x="64" y="305">Just a developer figuring</text>
+    <text x="64" y="352">things out by building them.</text>
+  </g>
 </svg>
