@@ -16,7 +16,7 @@ const [profile, repos, commits, pulls, calendar, weather] = await Promise.all([
   api('search/commits?q=author:'+user+'&sort=committer-date&order=desc&per_page=12'),
   api('search/issues?q=author:'+user+'+is:pr&per_page=1'),
   get('https://github.com/users/'+user+'/contributions').then(r => r.text()),
-  get('https://api.open-meteo.com/v1/forecast?latitude=28.61&longitude=77.21&current=weather_code').then(r => r.json())
+  get('https://api.open-meteo.com/v1/forecast?latitude=17.385&longitude=78.4867&current=temperature_2m,weather_code,is_day,cloud_cover,wind_speed_10m&timezone=Asia%2FKolkata').then(r => r.json())
 ])
 for(let page=2; repos.length < profile.public_repos; page++){
   const more = await api('users/'+user+'/repos?per_page=100&type=owner&page='+page)
@@ -90,30 +90,85 @@ function pixels(x,y,str,k=1,color=green){
   return `<path fill="${color}" d="${path}"/>`
 }
 
-const code=weather.current.weather_code
-const sky=code>3?'#8092a6':['#599ada','#779bc3','#8092a6','#798798'][code]
-const cloud=(x,y)=>rect(x,y,32,6,'white')+rect(x+5,y-4,14,4,'white')+rect(x+14,y-2,11,2,'white')
-const windowArt=rect(16,24,103,84,'#0d1117')+rect(20,28,95,75,sky)
-  +(code<=1?rect(83,36,13,13,'#ffe693'):'')
-  +(code?cloud(50,40)+cloud(20,58)+cloud(20,75):'')
-  +(code>=51?`<g clip-path="url(#glass)"><g class="rain">${repeat(42,i=>rect(21+i*37%93,12+i*19%92,1.6,6,'#bbdcff'))}</g></g>`:'')
-  +rect(65,27,4,78,'#0d1117')+rect(18,63,99,4,'#0d1117')+rect(12,107,111,6,'#6b503a')
-const messages=commits.items.filter(c=>c.author?.login!=='github-actions[bot]').map(c=>
-  c.repository.name+': '+c.commit.message.split('\n')[0])
+// The shelf clock shows the model timestamp, never elapsed animation time.
+const {weather_code:code,temperature_2m:temp,is_day:day,cloud_cover:cover,wind_speed_10m:wind,time}=weather.current
+if(![code,temp,day,cover,wind].every(Number.isFinite) || ![0,1].includes(day)
+  || weather.utc_offset_seconds!==19800 || !/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(time)
+  || Math.abs(Date.now()-Date.parse(time+'+05:30'))>3600000) throw Error('Invalid or stale Hyderabad weather')
+const [date,clock]=time.split('T')
+const condition=new Map([
+  [[0],'Clear'],[[1],'Mainly clear'],[[2],'Partly cloudy'],[[3],'Overcast'],[[45,48],'Fog'],
+  [[51,53,55,56,57],'Drizzle'],[[61,63,65,66,67],'Rain'],[[71,73,75,77,85,86],'Snow'],
+  [[80,81,82],'Showers'],[[95,96,99],'Thunderstorm']
+])
+const skyLabel=[...condition].find(([codes])=>codes.includes(code))?.[1]
+if(!skyLabel) throw Error('Unrecognized weather code')
+const wet=code>=51 && skyLabel!=='Snow'
+const path=(d,fill,extra='')=>`<path d="${d}" fill="${fill}" ${extra}/>`
+const gradient=(id,a,b,horizontal=false)=>`<linearGradient id="${id}" x2="${horizontal?1:0}" y2="${horizontal?0:1}">
+  <stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`
+const glow=(id,color)=>`<radialGradient id="${id}"><stop stop-color="${color}" stop-opacity=".46"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></radialGradient>`
+const ellipse=(x,y,w,h,c)=>`<ellipse cx="${x}" cy="${y}" rx="${w}" ry="${h}" fill="${c}"/>`
+const defs=gradient('wall',day?'#29374b':'#192037','#101422',true)
+  +gradient('sky',day?(code>=3?'#51667c':'#409ada'):'#101630',day?(code>=3?'#c4cdd3':'#ffe1b2'):'#725575')
+  +gradient('oak','#ad7048','#67402e')+gradient('edge','#65402e','#352026')
+  +gradient('floor','#50362e','#241c22')+gradient('metal','#d6dde5','#687186')
+  +gradient('leather','#435065','#151d2c',true)+gradient('frame','#394459','#10141f')
+  +glow('amber','#ffb859')+glow('light',day?'#9ddcff':'#7687ea')+glow('sun','#ffedaa')
+const skyline=(base,color)=>repeat(16,i=>{
+  const h=5+(i*17+base)%18
+  return rect(17+i*7,base-h,8,h,color)+rect(19+i*7,base-h-2,4,2,color)
+    +(!day?rect(19+i*7,base-h+3,2,1,'#ecb268'):'')
+})
+// Twin minarets and the central arch of Charminar, in the foreground.
+const stone=day?'#475973':'#202138'
+const minaret=x=>rect(x,60,5,36,stone)+rect(x-1,63,7,2,stone)+rect(x-1,70,7,2,stone)
+  +rect(x-1,77,7,2,stone)+ellipse(x+2.5,59,3,3,stone)+rect(x+2,52,1,6,stone)
+const clouds=repeat(Math.ceil(cover/16),i=>{
+  const x=25+i*41%111,y=36+i*19%34
+  return ellipse(x,y,16,2.4,'white')+ellipse(x+4,y-2,8,3.5,'white')
+})
+const drops=repeat(6,row=>repeat(10,i=>path(
+  `M${22+i*37%108-row*6} ${row*21+i*13%21}l-2 7`,'none','stroke="#cdf0ff" stroke-width=".65"')))
+const windowArt=ellipse(70,69,134,135,'url(#light)')+rect(12,18,113,101,'#101725',3)
+  +rect(14,20,109,97,'#49576a',2)+`<g clip-path="url(#glass)">
+  ${rect(18,24,101,89,'url(#sky)')}
+  ${day&&code<=2?ellipse(93,43,31,31,'url(#sun)')+ellipse(93,43,7,7,'#fff5c9'):''}
+  ${!day&&code<=2?repeat(17,i=>rect(21+i*23%97,28+i*41%34,.8,.8,white)):''}
+  <g opacity="${day ? .55 : .15}" class="drift">${clouds}<g transform="translate(-111)">${clouds}</g><g transform="translate(-222)">${clouds}</g></g>
+  ${skyline(97,day?'#8497a6':'#434260')+skyline(113,day?'#556d83':'#272947')}
+  ${minaret(36)+minaret(57)+path('M40 95V76H58V95H55V87Q55 82 49 79Q43 82 43 87V95Z',stone)+rect(39,73,20,2,stone)}
+  ${repeat(5,i=>rect(41+i*3.4,70,1.7,4,stone))}
+  ${rect(18,93,101,20,'#101c30')+mono(23,101,'HYDERABAD   '+temp+'°C',6.25,white)+mono(23,109,skyLabel+' · '+wind+' km/h',5.35,'#b3d8f4')}
+  ${rect(69,24,3,69,'#263247')+rect(18,49,101,2,'#263247')}
+  <g clip-path="url(#outside)">${wet?`<g class="rain" opacity=".65">${drops}</g>`:''}
+  ${[45,48].includes(code)?rect(18,24,101,69,'#dbe5eb88'):''}</g></g>
+  ${rect(9,117,119,5,'url(#oak)',1)+rect(12,122,113,3,'#30212a')}`
+const messages=commits.items.map(c=>c.repository.name+': '+c.commit.message.split('\n')[0])
 if(!messages.length) throw Error('Missing commit history')
 const lines=repeat(messages.length+7,i=>{
   const line=messages[i%messages.length]
-  return mono(171,75+8*i,line.length>36?line.slice(0,35)+'…':line,4.55,'#79f399')
+  return mono(174,86+7*i,line.length>33?line.slice(0,32)+'…':line,4.55,'#83ebbd')
 })
-const monitor=rect(163,55,118,72,'#393f49')+rect(168,60,108,62,'#0b1019')
-  +`<g shape-rendering="auto" clip-path="url(#screen)"><g class="scroll">${lines}</g></g>`
-  +rect(168,60,108,9,'#112923')+mono(171,66,'> git log --oneline',4.8,'#acfbc3')
-  +`<g class="cursor">${rect(227,62,3,5,green)}</g><g class="pulse">${rect(269,63,3,3,green)}</g>`
-  +rect(206,127,32,6,'#444956')+rect(191,131,58,3,'#484e5e')
+const laptop=ellipse(220,136,64,3,'#35232b')+rect(166,67,108,62,'url(#metal)',4)
+  +rect(167,68,106,61,'#070e18',3)+ellipse(220,69.5,.8,.8,'#485669')
+  +rect(171,71,98,54,'#081823',1)+rect(171,71,98,9,'#143036')
+  +mono(174,77,'> git log --oneline',4.7,'#ccffe8')
+  +`<g class="cursor">${rect(229,73,3,5,green)}</g>
+  <g clip-path="url(#screen)"><g class="scroll">${lines}</g></g>`
+  +path('M166 128H274L282 137H158Z','url(#metal)')+rect(158,137,124,2,'#525569',1)
+  +repeat(3,j=>repeat(17,i=>rect(170+i*5.9-j,129+j*1.6,5,1.2,'#303849',.3)))
+  +rect(207,134,26,2.5,'#929cae',.8)+rect(209,137,22,1,'#313949')
 const books=languages.map((lang,i)=>{
-  const x=385-(i+1)*46/languages.length, h=[24,22,22,21,18][i%5],w=46/languages.length-0.6
-  return `<g><title>${esc(lang)}</title>${rect(x,87-h,w,h,['#f2ca4b','#fe7329','#00af98','#3073bc','#a371f7'][i%5])}${rect(x,91-h,w,1.4,'#352c35')}</g>`
+  const w=48/languages.length,x=312+w*i,h=[23,19,25,22,24][i%5]
+  return `<g><title>${esc(lang)}</title>${rect(x,72-h,w-.4,h,['#966dcc','#4e87bc','#26978e','#d46742','#efb757'][i%5],.6)+rect(x,75-h,w-.4,1,'#192337')+rect(x+1,73-h,.55,h-2,'#ffffff44')}</g>`
 }).join('')
+const digital=rect(365,43,58,29,'url(#frame)',3)+rect(367,45,54,25,'#09141b',2)
+  +mono(370,51,'WEATHER · IST',5,'#8db7bf')
+  +pixels(372,54,clock.slice(0,2),1.55,'#84ffe2')+pixels(397,54,clock.slice(3),1.55,'#84ffe2')
+  +`<g class="pulse">${rect(392,56,2,2,'#84ffe2')+rect(392,61,2,2,'#84ffe2')}</g>`
+  +mono(376,69,date,4.5,'#a3cfd4')
+
 const fur='#dc944f', cream='#ffe0ae', brown='#89492d', ink='#281e24'
 const head=rect(371,152,14,16,fur)+rect(374,150,9,2,fur)
   +rect(367,154,7,12,brown)+rect(369,152,5,3,brown)+rect(369,166,4,2,brown)
@@ -125,13 +180,38 @@ const dog=`<g class="wag">${rect(344,165,10,4,fur)+rect(341,161,6,6,fur)+rect(33
 +rect(370,164,9,3,'#e24b48')+rect(376,167,3,3,'#ffd967')}</g>
 ${rect(349,168,9,10,fur)+rect(353,175,10,3,cream)+rect(370,172,5,6,cream)+rect(376,173,5,5,cream)}
 <g class="nod">${head}</g>`
+const desk=ellipse(217,187,110,8,'#19141d88')
+  +[124,303].map(x=>rect(x,142,10,45,'url(#edge)')+rect(x,143,2,43,'#a06240')+rect(x,184,10,4,'#191a26')).join('')
+  +rect(132,145,172,9,'#452b26')+rect(139,146,51,19,'url(#edge)',1)+rect(157,151,15,2,'#211a21',1)
+  +path('M127 127H311L322 140H116Z','url(#oak)')
+  +rect(116,140,206,6,'url(#edge)',1)+rect(116,140,206,1,'#d59664')
+  +repeat(13,i=>rect(123+i*14,141+i%4,10+i%6,.55,'#b67e5477'))
+const lamp=ellipse(143,103,56,59,'url(#amber)')
+  +ellipse(140,133,11,2,'#202434')+path('M140 132L128 107L145 88','none','stroke="#232739" stroke-width="3"')
+  +ellipse(128,107,3,3,'#b28155')+path('M139 86L148 82L157 94L139 100Z','url(#frame)')
+  +path('M139 99L157 93L176 133H134Z','#ffc06b29')+path('M139 99L157 93L158 95L140 101Z','#ffdc88')
+const chair=ellipse(296,198,34,5,'#100f1988')+rect(292,164,6,25,'url(#metal)')+rect(291,177,8,12,'#1a202b')
+  +path('M294 185L271 193H277L294 190V198H298V190L318 194H322L298 185Z','#121726')
+  +[273,296,320].map((x,i)=>ellipse(x,i===1?199:195,4,3,'#10121d')).join('')
+  +path('M304 160L314 119L322 120L314 164Z','#111524')
+  +rect(267,155,51,12,'url(#leather)',6)+rect(269,157,45,2,'#586477',1)
+  +path('M287 116Q285 110 294 109L318 107Q326 107 325 116L318 149Q316 155 308 155H291Q286 154 287 148Z','url(#leather)','stroke="#111828" stroke-width="2"')
+  +path('M291 116Q304 113 320 113L315 145Q312 150 293 150Z','none','stroke="#708094" stroke-width=".65" stroke-dasharray="2 1"')
+  +rect(271,144,4,14,'#141928')+rect(264,142,19,4,'url(#leather)',2)
+  +rect(315,142,4,17,'#121725')+rect(308,140,17,4,'url(#leather)',2)
+const plant=path('M59 166Q53 145 34 142Q37 159 59 166M60 168Q69 143 87 149Q81 164 60 168M60 161Q47 144 56 131Q68 143 60 161M60 159Q63 134 77 134Q76 150 60 159','#348b69')
+  +path('M58 167V147M58 164L44 150M61 166L75 154','none','stroke="#78c180"')
+  +path('M44 164H76L72 186H48Z','#af6347')+rect(42,162,36,6,'url(#oak)',1)
 svg('room',436,222,`<defs>
+${defs}
 <clipPath id="room">${rect(0,0,436,222,'white',7)}</clipPath>
-<clipPath id="glass">${rect(20,28,95,75,'white')}</clipPath>
-<clipPath id="screen">${rect(168,69,108,52,'white')}</clipPath>
+<clipPath id="glass">${rect(18,24,101,89,'white')}</clipPath>
+<clipPath id="outside">${rect(18,24,101,69,'white')}</clipPath>
+<clipPath id="screen">${rect(171,80,98,44,'white')}</clipPath>
 </defs>
 <style>@media (prefers-reduced-motion:no-preference){
 .scroll{animation:scroll ${messages.length*2}s linear infinite}
+@keyframes scroll{to{transform:translateY(-${messages.length*7}px)}}
 .cursor{animation:pulse 1s steps(2) infinite}
 .wag{transform-origin:353px 168px;animation:wag .65s ease-in-out infinite alternate}
 @keyframes wag{from{transform:rotate(-37deg)}to{transform:rotate(27deg)}}
@@ -141,30 +221,23 @@ svg('room',436,222,`<defs>
 @keyframes blink{0%,91%,96%,100%{transform:scaleY(1)}94%{transform:scaleY(.2)}}
 .pant{animation:pant .62s infinite alternate}
 @keyframes pant{to{transform:translateY(1.6px)}}
-.second{transform-origin:381px 32px;animation:tick 60s steps(60) infinite}
-@keyframes tick{to{transform:rotate(360deg)}}
-@keyframes scroll{to{transform:translateY(-${messages.length*8}px)}}
-.rain{animation:fall 1s linear infinite}
-@keyframes fall{to{transform:translateY(16px)}}
+.drift{animation:drift ${Math.max(15,600/(wind+1))}s linear infinite}
+@keyframes drift{to{transform:translateX(111px)}}
+.rain{animation:fall .55s linear infinite}
+@keyframes fall{to{transform:translate(-6px,21px)}}
 }</style>
-<g clip-path="url(#room)" shape-rendering="crispEdges">
-${rect(0,0,436,222,'#1d2230')+repeat(14,i=>rect(i*32,0,16,175,'#202534'))}
-${rect(0,174,436,48,'#503c30')+rect(0,178,436,44,'#392c24')}
-${repeat(3,j=>repeat(6,i=>rect(i*91-45*(j%2),188+j*12,86,2,'#32261f')))}
-${rect(123,20,180,26,'#0c0e16')+rect(126,22,175,22,'#f5ead6')+pixels(131,26,'SANTHOSH REDDY',2,'#30251b')}
+<g clip-path="url(#room)">
+${rect(0,0,436,222,'url(#wall)')+repeat(27,i=>rect(8+i*16,0,.55,176,'#ffffff09'))}
+${rect(0,171,436,6,'#131825')+rect(0,177,436,45,'url(#floor)')}
+${repeat(4,i=>rect(0,181+i*i*3,436,.75,'#1c151d'))}
+${repeat(11,i=>path(`M${i*43} 177l${(i-5)*8} 45`,'none','stroke="#1c151d" stroke-width=".6"'))}
 ${windowArt}
-<circle cx="381" cy="31.5" r="14" stroke="#0b0e17" stroke-width="2" fill="#f6ebd7"/>
-<path d="M371 28L381 32L387 27" fill="none" stroke="#30241b"/>
-<path class="second" d="M381 32V21" stroke="#c45437" stroke-width=".8"/>
-${books+rect(337,87,87,6,'#694a34')+rect(337,123,87,6,'#694a34')}
-${rect(82,123,4,35,'#258a44')+rect(86,127,14,6,'#2ba24e')+rect(72,131,11,6,'#2ba24e')+rect(68,140,14,6,'#2ba24e')+rect(86,139,13,6,'#2ba24e')+rect(71,157,24,21,'#995b39')+rect(69,155,28,5,'#70402b')}
-<path d="M139 74H163L182 131H123Z" fill="#ffdc70" opacity=".08"/>
-${rect(147,76,4,55,'#45454a')+rect(139,67,26,10,'#f5cd58')+monitor}
-${rect(131,131,182,8,'#6c4b32')+rect(131,139,182,4,'#4e3424')+rect(139,143,6,35,'#64432c')+rect(299,143,6,35,'#64432c')}
-${rect(273,114,12,17,'#ded5c1')+rect(285,119,4,6,'#ded5c1')+rect(218,147,36,6,'#32363b')+rect(232,153,6,25,'#32363b')+rect(246,122,6,29,'#32363b')}
-${dog}
+${rect(139,18,161,30,'#0e1320',3)+rect(141,20,157,26,'#c99762',2)+rect(142,21,155,24,'#fae9ce',2)+pixels(149,27,'SANTHOSH REDDY',1.7,'#32252a')}
+${books+digital+rect(307,72,121,4,'url(#oak)',1)+rect(309,76,117,3,'url(#edge)')}
+${ellipse(58,187,27,4,'#17152288')+plant+desk+lamp+laptop+chair}
+${ellipse(373,191,34,4,'#100d1999')}
+<g transform="translate(5 13)">${dog}</g>
 </g>`,false)
-
 
 svg('about',436,114,`<g class="pulse">${pixels(18,20,'> ABOUT')}</g>`
   +label(18,52,'Santhosh Reddy',15,white,900,'Georgia,serif')
@@ -241,7 +314,7 @@ a:hover .wag{animation-duration:.32s}
 </style>
 ${rect(0,0,468,820,'#0d1117')}
 ${section('room',16,16,'https://santhoshh.xyz/')}
-${mono(16,255,'Hover to pause the monitor · Select a project to open it',6)}
+${mono(16,255,'Hover to pause the laptop feed · Select a project to open it',6)}
 ${section('about',16,268,github)}
 ${section('stats',16,394,github+'?tab=overview')}
 ${section('projects',16,452,github+'?tab=repositories')}
@@ -250,9 +323,10 @@ ${section('activity',16,672,github+'?tab=overview')}
 </svg>`
 
 const markdown=readFileSync('readme.source.md','utf8').replace(/^\uFEFF/,'')
+  .replace('{{weather}}', `Hyderabad · ${temp}°C · ${skyLabel} · ${date} at ${clock} IST`)
   .replace('{{stats}}',stats.map(a=>a.join(' ')).join(' · '))
   .replace('{{projects}}',cards.slice(0,2).join(' ')+'\n\n'+cards.slice(2).join(' '))
   .replace('{{activity}}','Last 26 weeks of activity. '+activity.map(a=>a.join(' ')).join(' · '))
 mkdirSync(dir,{recursive:true})
-for(const [name,data] of Object.entries(files)) writeFileSync(dir+'/'+name+'.svg',data)
+for(const [name,data] of Object.entries(files)) writeFileSync(dir+'/'+name+'.svg',data.replace(/[ \t]+$/gm,''))
 writeFileSync('README.md',markdown)

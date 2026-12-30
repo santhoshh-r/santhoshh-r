@@ -1,6 +1,6 @@
-<a href="https://santhoshh.xyz/"><img src="./.github/studio/room.svg" width="100%" alt="Santhosh Reddy’s pixel studio. New Delhi weather and recent GitHub commits." /></a>
+<a href="https://santhoshh.xyz/"><img src="./.github/studio/room.svg" width="100%" alt="Santhosh Reddy’s pixel studio. Hyderabad weather and recent GitHub commits." /></a>
 
-<sub>The window shows New Delhi weather. The monitor scrolls my latest commits. Each book stands for a language I use.</sub>
+<sub>{{weather}} · [Open-Meteo](https://open-meteo.com/) · The laptop scrolls my recent commits.</sub>
 
 [Interactive studio](https://raw.githubusercontent.com/santjsx/santjsx/main/.github/studio/interactive.svg) · [GitHub](https://github.com/santjsx) · [Website](https://santhoshh.xyz/) · [X](https://x.com/Santhoshh_void)
 
