@@ -2,7 +2,7 @@
 
 <sub>The window shows New Delhi weather. The monitor scrolls my latest commits. Each book stands for a language I use.</sub>
 
-[GitHub](https://github.com/santjsx) · [Website](https://santhoshh.xyz/) · [X](https://x.com/Santhoshh_void)
+[Interactive studio](https://raw.githubusercontent.com/santjsx/santjsx/main/.github/studio/interactive.svg) · [GitHub](https://github.com/santjsx) · [Website](https://santhoshh.xyz/) · [X](https://x.com/Santhoshh_void)
 
 <img src="./.github/studio/about.svg" width="100%" alt="Santhosh Reddy (@santjsx) — Frontend Developer and Creative Builder based in India. I build web and mobile interfaces with code and AI-assisted workflows. Open to work." />
 

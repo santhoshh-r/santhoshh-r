@@ -2,11 +2,11 @@
 
 <sub>The window shows New Delhi weather. The monitor scrolls my latest commits. Each book stands for a language I use.</sub>
 
-[GitHub](https://github.com/santjsx) · [Website](https://santhoshh.xyz/) · [X](https://x.com/Santhoshh_void)
+[Interactive studio](https://raw.githubusercontent.com/santjsx/santjsx/main/.github/studio/interactive.svg) · [GitHub](https://github.com/santjsx) · [Website](https://santhoshh.xyz/) · [X](https://x.com/Santhoshh_void)
 
 <img src="./.github/studio/about.svg" width="100%" alt="Santhosh Reddy (@santjsx) — Frontend Developer and Creative Builder based in India. I build web and mobile interfaces with code and AI-assisted workflows. Open to work." />
 
-<img src="./.github/studio/stats.svg" width="100%" alt="522 COMMITS · 0 PULL REQS · 0 STARS · 17D BEST STREAK" />
+<img src="./.github/studio/stats.svg" width="100%" alt="523 COMMITS · 0 PULL REQS · 0 STARS · 17D BEST STREAK" />
 
 <img src="./.github/studio/projects.svg" width="100%" alt="Projects" />
 
@@ -14,6 +14,6 @@
 
 <a href="https://github.com/santjsx/Line"><img src="./.github/studio/Line.svg" width="49%" alt="Line — A native Android dialer with custom contact posters and a distinctive live call experience. (Kotlin)" /></a> <a href="https://github.com/santjsx/easyConnect"><img src="./.github/studio/easyConnect.svg" width="49%" alt="easyConnect — Accessibility-first Android communication app with photos, facial cues and voice support. (Dart)" /></a>
 
-<a href="https://github.com/santjsx?tab=overview"><img src="./.github/studio/activity.svg" width="100%" alt="Last 26 weeks of activity. CURRENT STREAK 6 days · BEST STREAK 17 days · THIS YEAR 3,664" /></a>
+<a href="https://github.com/santjsx?tab=overview"><img src="./.github/studio/activity.svg" width="100%" alt="Last 26 weeks of activity. CURRENT STREAK 6 days · BEST STREAK 17 days · THIS YEAR 3,665" /></a>
 
 <sub>Pixel Studio · [Email](mailto:heysanthoshreddy@gmail.com) · [Uiverse](https://uiverse.io/profile/santhosh_2608) · [Instagram](https://www.instagram.com/santhoshreddy.ig/) · [Last.fm](https://www.last.fm/user/santhoshh25)</sub>
