@@ -1,29 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="480" height="208" viewBox="0 0 480 208" role="img" aria-label="GitHub statistics">
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="168" viewBox="0 0 480 168" role="img" aria-label="GitHub statistics">
   <style>
     .sans{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;fill:#0b090f}
-    .mono{font-family:"Courier New",Courier,monospace;letter-spacing:.6px;font-weight:700}
   </style>
 
-  <rect width="480" height="208" fill="#f9f7fc"/>
+  <rect width="480" height="168" fill="#f9f7fc"/>
 
-  <text class="sans" x="16" y="34" font-size="20" font-weight="700" letter-spacing="-.6">Languages</text>
-  <text class="sans" x="14" y="182" font-size="136" font-weight="900" letter-spacing="-6">{{languages}}</text>
+  <text class="sans" x="16" y="34" font-size="20" font-weight="700" letter-spacing="-.6">Repos</text>
+  <text class="sans" x="12" y="142" font-size="108" font-weight="900" letter-spacing="-5">{{repos}}</text>
 
-  <text class="sans" x="174" y="42" font-size="22" font-weight="700" letter-spacing="-.7">{{repos}} public repos</text>
-  <text class="sans" x="174" y="70" font-size="22" font-weight="700" letter-spacing="-.7">{{commits}} public commits</text>
-  <text class="sans" x="174" y="94" font-size="14" font-weight="700" fill="#5d43b2">Indexed daily · GitHub</text>
+  <text class="sans" x="176" y="54" font-size="28" font-weight="900" letter-spacing="-1">{{commits}} commits</text>
+  <text class="sans" x="176" y="82" font-size="15" font-weight="700" fill="#5d43b2">Updated daily on GitHub</text>
 
-  <text class="sans" x="174" y="140" font-size="19" font-weight="700" letter-spacing="-.6">github.com/santjsx</text>
-  <rect x="378" y="122" width="84" height="24" fill="#5d43b2"/>
-  <text class="mono" x="420" y="138" text-anchor="middle" font-size="10" fill="#ffffff">DAILY</text>
+  <text class="sans" x="176" y="142" font-size="20" font-weight="700" letter-spacing="-.6">github.com/santjsx</text>
+  <path transform="translate(450 135)" d="M-7 7L7-7M-5-7H7V5" fill="none" stroke="#5d43b2" stroke-width="2.4" stroke-linecap="square"/>
 
-  <text class="mono" x="174" y="182" font-size="9.5" fill="#4f369f">SOURCE: GITHUB API</text>
-  <text class="mono" x="462" y="182" text-anchor="end" font-size="9.5" fill="#0b090f">01 — 06 BELOW</text>
-
-  <rect x="0" y="0" width="3.2" height="208" fill="#0b090f"/>
-  <rect x="476.8" y="0" width="3.2" height="208" fill="#0b090f"/>
-  <rect x="158" y="0" width="2.4" height="205.6" fill="#0b090f"/>
-  <rect x="160.4" y="108" width="316.4" height="2.4" fill="#0b090f"/>
-  <rect x="160.4" y="156" width="316.4" height="2.4" fill="#0b090f"/>
-  <rect x="0" y="205.6" width="480" height="2.4" fill="#0b090f"/>
+  <rect x="0" y="0" width="3.2" height="168" fill="#0b090f"/>
+  <rect x="476.8" y="0" width="3.2" height="168" fill="#0b090f"/>
+  <rect x="158" y="0" width="2.4" height="165.6" fill="#0b090f"/>
+  <rect x="160.4" y="102" width="316.4" height="2.4" fill="#0b090f"/>
+  <rect x="0" y="165.6" width="480" height="2.4" fill="#0b090f"/>
 </svg>

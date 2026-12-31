@@ -1,14 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="450" height="84" viewBox="0 0 450 84" role="img" aria-label="Email">
   <style>
     .sans{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;fill:#0b090f}
-    .mono{font-family:"Courier New",Courier,monospace;letter-spacing:.9px;font-weight:700;fill:#5d43b2}
-    @media(max-width:280px){.sans{font-size:31px}.mono,.sub{opacity:0}}
+    @media(max-width:280px){.sans{font-size:32px}}
   </style>
   <rect width="450" height="84" fill="#f9f7fc"/>
-  <text class="mono" x="26" y="47" font-size="13">02</text>
-  <text class="sans" x="60" y="51" font-size="27" font-weight="900" letter-spacing="-.8">EMAIL</text>
-  <text class="mono sub" x="380" y="47" text-anchor="end" font-size="11.5">DIRECT</text>
-  <path transform="translate(408 42)" d="M-9 9L9-9M-7-9H9V7" fill="none" stroke="#0b090f" stroke-width="2.8" stroke-linecap="square"/>
+  <text class="sans" x="34" y="51" font-size="27" font-weight="900" letter-spacing="-.8">EMAIL</text>
+  <path transform="translate(404 42)" d="M-9 9L9-9M-7-9H9V7" fill="none" stroke="#0b090f" stroke-width="2.8" stroke-linecap="square"/>
   <rect x="0" y="0" width="2" height="84" fill="#0b090f"/>
   <rect x="444" y="0" width="6" height="84" fill="#0b090f"/>
   <rect x="0" y="80" width="450" height="4" fill="#0b090f"/>
