@@ -14,7 +14,7 @@
   <text class="sans" x="328" y="122" font-size="24" font-weight="700" letter-spacing="-.4" fill="#5d43b2">Updated daily on GitHub</text>
 
   <!-- Right bottom callout -->
-  <text class="sans" x="328" y="204" font-size="34" font-weight="700" letter-spacing="-1">github.com/santjsx</text>
+  <text class="sans" x="328" y="204" font-size="34" font-weight="700" letter-spacing="-1">github.com/santhoshh-r</text>
   <path transform="translate(852 192)" d="M-10 10L10-10M-8-10H10V8" fill="none" stroke="#5d43b2" stroke-width="3.2" stroke-linecap="square"/>
 
   <!-- Clean structural borders -->

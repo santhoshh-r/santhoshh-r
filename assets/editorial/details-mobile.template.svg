@@ -11,7 +11,7 @@
   <text class="sans" x="176" y="54" font-size="28" font-weight="900" letter-spacing="-1">{{commits}} commits</text>
   <text class="sans" x="176" y="82" font-size="15" font-weight="700" fill="#5d43b2">Updated daily on GitHub</text>
 
-  <text class="sans" x="176" y="142" font-size="20" font-weight="700" letter-spacing="-.6">github.com/santjsx</text>
+  <text class="sans" x="176" y="142" font-size="20" font-weight="700" letter-spacing="-.6">github.com/santhoshh-r</text>
   <path transform="translate(450 135)" d="M-7 7L7-7M-5-7H7V5" fill="none" stroke="#5d43b2" stroke-width="2.4" stroke-linecap="square"/>
 
   <rect x="0" y="0" width="3.2" height="168" fill="#0b090f"/>

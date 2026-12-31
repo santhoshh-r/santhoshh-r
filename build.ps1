@@ -8,12 +8,12 @@ try {
     $repos = @()
     $page = 1
     do {
-        $batch = Invoke-RestMethod "https://api.github.com/users/santjsx/repos?type=owner&sort=full_name&per_page=100&page=$page" -Headers $headers
+        $batch = Invoke-RestMethod "https://api.github.com/users/santhoshh-r/repos?type=owner&sort=full_name&per_page=100&page=$page" -Headers $headers
         $repos += $batch
         $page++
     } while ($batch.Count -eq 100)
     $languages = @($repos.language | Where-Object { $_ } | Sort-Object -Unique)
-    $commits = Invoke-RestMethod 'https://api.github.com/search/commits?q=author:santjsx&per_page=1' -Headers $headers
+    $commits = Invoke-RestMethod 'https://api.github.com/search/commits?q=author:santhoshh-r&per_page=1' -Headers $headers
     if ($commits.incomplete_results -ne $false -or $null -eq $commits.total_count -or !$repos.Count -or !$languages.Count) {
         throw 'Incomplete GitHub profile data'
     }
