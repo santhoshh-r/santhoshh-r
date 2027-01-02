@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="44" viewBox="0 0 800 44" role="img" aria-label="building — animated terminal statusline and pet adapted from cli-kit (MIT)">
+  <!-- Spinner, equalizer, and blinking pet frames adapted from cli-kit (MIT, Ben Gordon / @benjix). -->
+  <style>
+    .lbl{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;fill:#8b949e}
+    .dim{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;fill:#6e7681}
+    .f{opacity:0}
+    .f0{opacity:1}
+
+    .sd{animation:sd 1.6s steps(1,end) infinite}
+    .sr{animation:sr 1.6s steps(1,end) infinite}
+    .si{animation:si 1.6s steps(1,end) infinite}
+    .sc{animation:sc 1.6s steps(1,end) infinite}
+    @keyframes sd{0%,87.5%{opacity:.65}12.5%,75%{opacity:0}}
+    @keyframes sr{0%,87.5%{opacity:0}12.5%,75%{opacity:.9}}
+    @keyframes si{0%,12.5%,37.5%,50%,75%,87.5%{opacity:0}25%,62.5%{opacity:.9}}
+    @keyframes sc{0%,25%,62.5%,87.5%{opacity:0}37.5%,50%{opacity:.9}}
+
+    .eq{animation:eq .8s steps(1,end) infinite}
+    .e0{animation-delay:0s}
+    .e1{animation-delay:-.7s}
+    .e2{animation-delay:-.6s}
+    .e3{animation-delay:-.5s}
+    .e4{animation-delay:-.4s}
+    .e5{animation-delay:-.3s}
+    .e6{animation-delay:-.2s}
+    .e7{animation-delay:-.1s}
+    @keyframes eq{0%{opacity:1}12.5%,100%{opacity:0}}
+
+    .po{animation:po 4s steps(1,end) infinite}
+    .pb{animation:pb 4s steps(1,end) infinite}
+    @keyframes po{0%,74.99%{opacity:1}75%,100%{opacity:0}}
+    @keyframes pb{0%,74.99%{opacity:0}75%,100%{opacity:1}}
+
+    @media (prefers-reduced-motion:reduce){
+      .sd,.sr,.si,.sc,.eq,.po,.pb{animation:none}
+      .sr,.si,.e2,.po{opacity:1}
+      .sd,.sc,.e0,.e1,.e3,.e4,.e5,.e6,.e7,.pb{opacity:0}
+    }
+  </style>
+
+  <!-- cli-kit thinking spinner: ◌ ○ ◎ ◉ ◉ ◎ ○ ◌ (200ms/frame) -->
+  <g transform="translate(9 24)">
+    <circle class="sd" r="5" fill="none" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="2 2"/>
+    <circle class="sr" r="5" fill="none" stroke="#8b949e" stroke-width="1.2"/>
+    <circle class="si" r="1.8" fill="#8b949e"/>
+    <circle class="sc" r="3" fill="#f0f6fc"/>
+  </g>
+
+  <text class="lbl" x="26" y="28" font-size="11.5" letter-spacing="0.2">building</text>
+  <text class="dim" x="96" y="28" font-size="11.5">·</text>
+
+  <!-- cli-kit streaming equalizer: ▁▃▅▇ ▃▅▇█ ▅▇█▇ ▇█▇▅ █▇▅▃ ▇▅▃▁ ▅▃▁▃ ▃▁▃▅ (100ms/frame) -->
+  <g transform="translate(110 19)" shape-rendering="crispEdges" fill="#6e7681">
+    <g class="eq e0 f0"><rect x="0" y="8" width="2" height="2"/><rect x="3" y="6" width="2" height="4"/><rect x="6" y="4" width="2" height="6"/><rect x="9" y="2" width="2" height="8"/></g>
+    <g class="eq e1 f"><rect x="0" y="6" width="2" height="4"/><rect x="3" y="4" width="2" height="6"/><rect x="6" y="2" width="2" height="8"/><rect x="9" y="0" width="2" height="10"/></g>
+    <g class="eq e2 f"><rect x="0" y="4" width="2" height="6"/><rect x="3" y="2" width="2" height="8"/><rect x="6" y="0" width="2" height="10"/><rect x="9" y="2" width="2" height="8"/></g>
+    <g class="eq e3 f"><rect x="0" y="2" width="2" height="8"/><rect x="3" y="0" width="2" height="10"/><rect x="6" y="2" width="2" height="8"/><rect x="9" y="4" width="2" height="6"/></g>
+    <g class="eq e4 f"><rect x="0" y="0" width="2" height="10"/><rect x="3" y="2" width="2" height="8"/><rect x="6" y="4" width="2" height="6"/><rect x="9" y="6" width="2" height="4"/></g>
+    <g class="eq e5 f"><rect x="0" y="2" width="2" height="8"/><rect x="3" y="4" width="2" height="6"/><rect x="6" y="6" width="2" height="4"/><rect x="9" y="8" width="2" height="2"/></g>
+    <g class="eq e6 f"><rect x="0" y="4" width="2" height="6"/><rect x="3" y="6" width="2" height="4"/><rect x="6" y="8" width="2" height="2"/><rect x="9" y="6" width="2" height="4"/></g>
+    <g class="eq e7 f"><rect x="0" y="6" width="2" height="4"/><rect x="3" y="8" width="2" height="2"/><rect x="6" y="6" width="2" height="4"/><rect x="9" y="4" width="2" height="6"/></g>
+  </g>
+
+  <text class="dim" x="132" y="28" font-size="11" letter-spacing="0.2">cli-kit</text>
+
+  <!-- cli-kit pet: (o.o) blinks to (-.-) on beat 4 of 4 -->
+  <text class="lbl po" x="798" y="28" font-size="11.5" text-anchor="end" letter-spacing="0.2">(o.o)</text>
+  <text class="lbl pb f" x="798" y="28" font-size="11.5" text-anchor="end" letter-spacing="0.2">(-.-)</text>
+</svg>
