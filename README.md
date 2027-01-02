@@ -1,5 +1,7 @@
-<a href="https://santhoshh.xyz/" title="Explore my portfolio"><picture><source media="(max-width: 600px)" srcset="./assets/editorial/profile-mobile.svg"><img align="top" width="100%" src="./assets/editorial/profile.svg" alt="Santhosh. Just a developer figuring things out by building them. Visit my portfolio."></picture></a><br>
-<a href="https://github.com/santhoshh-r/santhoshh-r/actions/workflows/profile-stats.yml" title="Check the latest GitHub stats refresh"><picture><source media="(max-width: 600px)" srcset="./assets/editorial/details-mobile.svg"><img align="top" width="100%" src="./assets/editorial/details.svg" alt="GitHub — 40 public repositories and 546 public commits indexed by GitHub. View daily updates."></picture></a><br>
-<a href="https://santhoshh.xyz/" title="Explore my portfolio"><img align="top" src="./assets/editorial/link-portfolio.svg" width="50%" alt="Portfolio"></a><a href="mailto:heysanthoshreddy@gmail.com" title="Email heysanthoshreddy@gmail.com"><img align="top" src="./assets/editorial/link-email.svg" width="50%" alt="Email"></a><br>
-<a href="https://uiverse.io/profile/santhosh_2608" title="Browse my UI components on Uiverse"><img align="top" src="./assets/editorial/link-uiverse.svg" width="50%" alt="Uiverse"></a><a href="https://x.com/Santhoshh_void" title="View @Santhoshh_void on X"><img align="top" src="./assets/editorial/link-x.svg" width="50%" alt="X"></a><br>
-<a href="https://www.instagram.com/santhoshreddy.ig/" title="View @santhoshreddy.ig on Instagram"><img align="top" src="./assets/editorial/link-instagram.svg" width="50%" alt="Instagram"></a><a href="https://www.last.fm/user/santhoshh25" title="See what I listen to on Last.fm"><img align="top" src="./assets/editorial/link-lastfm.svg" width="50%" alt="Last.fm"></a>
+## Santhosh
+
+Just a developer figuring things out by building them.
+
+**40** repos · **546** commits · [updated daily](https://github.com/santhoshh-r/santhoshh-r/actions/workflows/profile-stats.yml "Check the latest GitHub stats refresh")
+
+<sub>[Portfolio](https://santhoshh.xyz/ "Explore my portfolio") · [Email](mailto:heysanthoshreddy@gmail.com "Email heysanthoshreddy@gmail.com") · [Uiverse](https://uiverse.io/profile/santhosh_2608 "Browse my UI components on Uiverse") · [X](https://x.com/Santhoshh_void "View @Santhoshh_void on X") · [Instagram](https://www.instagram.com/santhoshreddy.ig/ "View @Santhoshreddy.ig on Instagram") · [Last.fm](https://www.last.fm/user/santhoshh25 "See what I listen to on Last.fm")</sub>
