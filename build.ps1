@@ -19,7 +19,7 @@ try {
     }
     # Render all three outputs from the same snapshot before writing any files.
     $outputs = @{}
-    foreach ($file in 'README.md','assets/editorial/details.svg','assets/editorial/details-mobile.svg') {
+    foreach ($file in 'README.md','assets/profile/meta-light.svg','assets/profile/meta-dark.svg') {
         $template = if ($file -eq 'README.md') { 'readme.source.md' } else { $file.Replace('.svg','.template.svg') }
         $source = Get-Content $template -Raw -Encoding UTF8
         $result = $source.Replace('{{repos}}', [string]$repos.Count).Replace('{{languages}}', [string]$languages.Count).Replace('{{commits}}', [string]$commits.total_count)
