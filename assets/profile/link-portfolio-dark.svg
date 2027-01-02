@@ -2,12 +2,12 @@
   <style>
     .idx{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;fill:#6e7681}
     .lbl{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;fill:#f0f6fc}
-    .val{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;fill:#8b949e}
+    .val{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;fill:#8d96a0}
   </style>
   <text class="idx" x="2" y="30" font-size="11" letter-spacing="0.4">01</text>
   <text class="lbl" x="30" y="30" font-size="14" font-weight="500">portfolio</text>
   <text class="val" x="364" y="30" font-size="12" text-anchor="end">santhoshh.xyz</text>
-  <g transform="translate(376 22)" shape-rendering="crispEdges" fill="#6e7681">
+  <g transform="translate(376 22)" shape-rendering="crispEdges" fill="#4493f8">
     <rect x="2" y="0" width="6" height="2"/>
     <rect x="6" y="2" width="2" height="4"/>
     <rect x="4" y="2" width="2" height="2"/>
